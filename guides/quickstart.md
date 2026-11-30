@@ -6,7 +6,7 @@ From the dependency to the first notification in the bell.
 
 ```elixir
 # mix.exs
-{:chime, "~> 0.1"}
+{:chime, "~> 0.4"}
 ```
 
 Chime needs Oban, which runs every delivery but the feed's. An app

@@ -17,14 +17,44 @@ and read the answer.
 Everything lives in your own database, on PostgreSQL or SQLite. The
 deliveries run as Oban jobs.
 
+It runs in production in our apps. Before 1.0, a minor version may
+still change the API.
+
 ![The bell open in an app: a comment, three comments grouped into one, an invitation with Accept and Decline, and a failed payment](https://raw.githubusercontent.com/hattoriai/chime/main/media/bell.png)
+
+## Why Chime
+
+Elixir has good libraries for sending one kind of message: Swoosh for
+email, Pigeon for phones, several for Web Push. Chime is what sits on top
+of them in an app, in one library and in your own database, with no
+hosted service:
+
+* **The bell.** A feed for each person, read and unread in every open
+  tab, with similar notifications grouped into one.
+* **One notifier, every channel.** The feed, email, push to browsers and
+  phones, Slack, Discord, Teams, webhooks and SMS, each from the same
+  module.
+* **Timing that thinks.** "By email in ten minutes, unless read", digests
+  at each person's hour, quiet hours and limits.
+* **People choose.** A setting for each kind and channel, and a
+  one-click unsubscribe.
+* **Answers.** A log of why each delivery went or didn't, and an admin
+  page to send again what failed.
+
+## When something smaller fits
+
+If your app only sends emails, Swoosh is enough. If it only pushes to
+phones or browsers, [Pigeon](https://hex.pm/packages/pigeon) or a Web Push
+library does that one job. And if you'd rather a hosted service keep the
+feed and the preferences, [Knock](https://hex.pm/packages/knock) has an
+Elixir SDK.
 
 ## Install
 
 You need Elixir 1.18+, Phoenix 1.7.14 or 1.8, Phoenix LiveView 1.1+ and
 Oban 2.19+.
 
-Add `{:chime, "~> 0.1"}` to the deps in `mix.exs`, then create Chime's
+Add `{:chime, "~> 0.4"}` to the deps in `mix.exs`, then create Chime's
 tables:
 
 ```sh
