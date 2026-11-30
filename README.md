@@ -17,7 +17,7 @@ and read the answer.
 Everything lives in your own database, on PostgreSQL or SQLite. The
 deliveries run as Oban jobs.
 
-It runs in production in my own apps. Before 1.0, a minor version may
+It runs in production in our apps. Before 1.0, a minor version may
 still change the API.
 
 ![The bell open in an app: a comment, three comments grouped into one, an invitation with Accept and Decline, and a failed payment](https://raw.githubusercontent.com/hattoriai/chime/main/media/bell.png)
